@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: #050505;
+  color: white;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #dc2626;
+  border-radius: 20px;
+}
+body {
+  cursor: none;
+}
+
+.glow-red {
+  box-shadow:
+    0 0 10px #dc2626,
+    0 0 20px #dc2626,
+    0 0 40px #dc2626;
+}
+
+@keyframes pulse-red {
+  0% {
+    filter: drop-shadow(0 0 5px red);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 30px red);
+  }
+
+  100% {
+    filter: drop-shadow(0 0 5px red);
+  }
+}
+
+.energy-glow {
+  animation: pulse-red 2s infinite;
+}
+
+@keyframes grimoirePulse {
+  0% {
+    box-shadow: 0 0 10px rgba(220, 38, 38, 0.2);
+  }
+
+  50% {
+    box-shadow:
+      0 0 40px rgba(220, 38, 38, 0.7),
+      0 0 80px rgba(220, 38, 38, 0.3);
+  }
+
+  100% {
+    box-shadow: 0 0 10px rgba(220, 38, 38, 0.2);
+  }
+}
+@keyframes runeSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rune {
+  animation: runeSpin 10s linear infinite;
+}
+
+@keyframes circleRotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.magic-circle {
+  animation: circleRotate 12s linear infinite;
+}
+.hero-rune {
+  position: absolute;
+  color: rgba(220, 38, 38, 0.12);
+  font-size: 5rem;
+  animation: floatRune 6s infinite ease-in-out;
+}
+
+.rune-1 {
+  top: 15%;
+  left: 10%;
+}
+
+.rune-2 {
+  top: 25%;
+  right: 12%;
+}
+
+.rune-3 {
+  bottom: 20%;
+  left: 20%;
+}
+
+.rune-4 {
+  bottom: 15%;
+  right: 15%;
+}
+
+@keyframes floatRune {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-25px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+
+.scroll-dot {
+  animation: scrollMove 1.5s infinite alternate;
+}
+
+@keyframes scrollMove {
+  from {
+    transform: translateY(0px);
+  }
+
+  to {
+    transform: translateY(25px);
+  }
+}
+@keyframes energyWave {
+  0% {
+    transform: scale(1);
+    opacity: .2;
+  }
+
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.energy-wave {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+
+  border-radius: 50%;
+  border: 1px solid rgba(220,38,38,.2);
+
+  animation: energyWave 4s infinite;
+}
