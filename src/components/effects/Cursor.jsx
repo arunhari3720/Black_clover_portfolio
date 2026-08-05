@@ -1,60 +1,70 @@
-import { useEffect, useState } from "react";
+
+import { useEffect, useRef } from "react";
+
+import cursorManager from "../../animations/manager/cursorManager";
 
 export default function Cursor() {
-  const [position, setPosition] = useState({
-    x: 0,
-    y: 0,
-  });
+  const cursorRef = useRef(null);
+  const followerRef = useRef(null);
 
   useEffect(() => {
-    const move = (e) => {
-      setPosition({
-        x: e.clientX,
-        y: e.clientY,
-      });
+    if (
+      !cursorRef.current ||
+      !followerRef.current
+    ) {
+      return;
+    }
+
+    cursorManager.initialize(
+      cursorRef.current,
+      followerRef.current
+    );
+
+    return () => {
+      cursorManager.destroy();
     };
-
-    window.addEventListener("mousemove", move);
-
-    return () =>
-      window.removeEventListener("mousemove", move);
   }, []);
 
   return (
     <>
+      {/* Main Cursor */}
       <div
+        ref={cursorRef}
         className="
-        pointer-events-none
-        fixed
-        z-[9999]
-        h-4
-        w-4
-        rounded-full
-        bg-red-500
+          pointer-events-none
+          fixed
+          left-0
+          top-0
+          z-[9998]
+          h-2
+          w-2
+          -translate-x-1/2
+          -translate-y-1/2
+          rounded-full
+          bg-red-500
+          shadow-[0_0_12px_rgba(239,68,68,0.8)]
         "
-        style={{
-          left: position.x,
-          top: position.y,
-          transform: "translate(-50%, -50%)",
-        }}
+        aria-hidden="true"
       />
 
+      {/* Cursor Follower */}
       <div
+        ref={followerRef}
         className="
-        pointer-events-none
-        fixed
-        z-[9998]
-        h-10
-        w-10
-        rounded-full
-        border
-        border-red-500
+          pointer-events-none
+          fixed
+          left-0
+          top-0
+          z-[9997]
+          h-8
+          w-8
+          -translate-x-1/2
+          -translate-y-1/2
+          rounded-full
+          border
+          border-red-500/50
         "
-        style={{
-          left: position.x,
-          top: position.y,
-          transform: "translate(-50%, -50%)",
-        }}
+        aria-hidden="true"
       />
     </>
   );

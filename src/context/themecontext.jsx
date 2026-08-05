@@ -1,82 +1,48 @@
-import { createContext, useContext, useState } from "react";
+// src/context/themecontext.jsx
 
-const ThemeContext = createContext();
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 
-const themes = {
-  asta: {
-    name: "Asta",
+import themeManager from "../animations/manager/themeManager";
+import { themes } from "./themes";
 
-    primary: "#dc2626",
-    secondary: "#991b1b",
-
-    background: "#050505",
-    text: "#ffffff",
-
-    subtitle: "ANTI MAGIC DEVELOPER",
-    heroTitle: "HARRY",
-    glow: "rgba(220,38,38,0.6)",
-
-    buttonBorder: "border-red-500",
-    buttonText: "text-red-400",
-    ringBorder: "border-red-500/10",
-    particleColor: "#dc2626",
-
-    icon: "⚡",
-    logoIcon: "⚡",
-
-    // ── Navbar tokens ──────────────────────────
-    navBg: "rgba(5,5,5,0.80)",
-    navBorder: "rgba(220,38,38,0.20)",
-    navText: "rgba(255,255,255,0.70)",
-    navCtaTextHover: "#ffffff",
-    drawerBg: "rgba(5,5,5,0.97)",
-  },
-
-  yuno: {
-    name: "Yuno",
-
-    primary: "#16a34a",
-    secondary: "#22c55e",
-
-    background: "#f8fafc",
-    text: "#166534",
-
-    subtitle: "WIND MAGIC DEVELOPER",
-    heroTitle: "HARRY",
-    glow: "rgba(34,197,94,0.6)",
-
-    buttonBorder: "border-green-500",
-    buttonText: "text-green-500",
-    ringBorder: "border-green-500/10",
-    particleColor: "#22c55e",
-
-    icon: "🍃",
-    logoIcon: "🍃",
-
-    // ── Navbar tokens ──────────────────────────
-    navBg: "rgba(248,250,252,0.85)",
-    navBorder: "rgba(22,163,74,0.20)",
-    navText: "#374151",
-    navCtaTextHover: "#ffffff",
-    drawerBg: "rgba(240,253,244,0.98)",
-  },
-};
+const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState("asta");
+  const [theme, setTheme] = useState(
+    themeManager.getTheme()
+  );
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === "asta" ? "yuno" : "asta"));
+  useEffect(() => {
+    const unsubscribe = themeManager.subscribe(
+      (newTheme) => {
+        setTheme(newTheme);
+      }
+    );
+
+    return unsubscribe;
+  }, []);
+
+  const changeTheme = (newTheme) => {
+    themeManager.changeTheme(newTheme);
   };
+
+  const currentTheme = themes[theme];
 
   return (
     <ThemeContext.Provider
       value={{
         theme,
-        setTheme,
-        toggleTheme,
-        currentTheme: themes[theme],
-        themes,
+        currentTheme,
+
+        changeTheme,
+
+        isAsta: theme === "asta",
+        isYuno: theme === "yuno",
       }}
     >
       {children}
@@ -86,8 +52,12 @@ export function ThemeProvider({ children }) {
 
 export function useTheme() {
   const context = useContext(ThemeContext);
+
   if (!context) {
-    throw new Error("useTheme must be used inside ThemeProvider");
+    throw new Error(
+      "useTheme must be used inside ThemeProvider"
+    );
   }
+
   return context;
 }
